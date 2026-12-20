@@ -1,0 +1,19 @@
+# Passwords and keys
+.env
+
+# Data files, recreated by the etl scripts
+data/
+
+# Saved models, recreated by the training scripts
+models/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

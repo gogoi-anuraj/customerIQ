@@ -1,0 +1,12 @@
+{
+  "version": "B",
+  "split": "dev",
+  "model": "gemini-3.5-flash-lite",
+  "questions": 35,
+  "data_correct": "23 of 23",
+  "explained": "12 of 13",
+  "right_type_of_answer": "35 of 35",
+  "refused_when_it_should": "5 of 5",
+  "refused_by_mistake": "0 of 30",
+  "answers_with_unsupported_numbers": "0 of 13"
+}

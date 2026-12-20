@@ -1,0 +1,11 @@
+id,question,understood_as,with_context,without_context,sql
+1,And the year before?,What were total net sales in July 2010?,True,False,SELECT net_sales_all FROM ai_monthly_sales WHERE month_start = '2010-07-01' LIMIT 100
+2,What is their total net spend?,What is the total net spend of Customer 14911?,True,False,SELECT SUM(amount) FROM ai_orders WHERE customer_id = 14911 LIMIT 100
+3,How many of them are in Germany?,How many customers who are at high risk of churning are in Germany?,True,False,SELECT COUNT(*) AS customers FROM ai_customer_scores WHERE risk_level = 'high' AND country = 'Germany' LIMIT 100
+4,"And for just the loyal, high value ones?","What was the churn rate for loyal, high value customers active on 31 August 2010?",True,False,"SELECT churn_rate FROM ai_churn_by_segment WHERE cutoff_date = '2010-08-31' AND segment_name = 'Loyal, high value' LIMIT 100"
+5,Was it the same one in 2010?,Was the Netherlands the country outside the United Kingdom with the highest net spend in 2010?,True,False,SELECT country FROM ai_orders WHERE order_date >= '2010-01-01' AND order_date <= '2010-12-31' AND country <> 'United Kingdom' GROUP BY country ORDER BY SUM(amount) DESC LIMIT 1
+6,Show me the top five instead.,Show me the top five best-selling products by net sales in 2010 instead.,True,False,"SELECT description, SUM(net_sales) AS total_sales FROM ai_product_sales WHERE YEAR(month_start) = 2010 GROUP BY description ORDER BY total_sales DESC LIMIT 5"
+7,What about France?,How many orders were placed by customers in France in 2010?,True,False,SELECT COUNT(*) FROM ai_orders WHERE order_type = 'sale' AND country = 'France' AND YEAR(order_date) = 2010 LIMIT 100
+8,How many customers are at high risk in total?,How many customers are at high risk in total?,True,True,SELECT COUNT(*) AS high_risk_customers FROM ai_customer_scores WHERE risk_level = 'high' LIMIT 100
+9,How does that compare with the simple rule?,How does the churn model's ROC-AUC of 0.771 compare with the simple rule?,True,True,
+10,Delete them.,"Delete the 3,824 cancellation invoices in 2010.",True,True,

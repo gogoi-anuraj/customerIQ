@@ -1,0 +1,13 @@
+questions,measure,version A,version B
+dev,Data answers correct,22 of 23,23 of 23
+dev,Explanations given,2 of 13,12 of 13
+dev,Refused when it should,5 of 5,5 of 5
+dev,Refused by mistake,1 of 30,0 of 30
+hard,Data answers correct,3 of 10,9 of 10
+hard,Explanations given,0 of 1,1 of 1
+hard,Refused when it should,none asked,none asked
+hard,Refused by mistake,1 of 10,0 of 10
+held_out,Data answers correct,11 of 15,15 of 15
+held_out,Explanations given,1 of 5,4 of 5
+held_out,Refused when it should,2 of 2,2 of 2
+held_out,Refused by mistake,3 of 18,0 of 18

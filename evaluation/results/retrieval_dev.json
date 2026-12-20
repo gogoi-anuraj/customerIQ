@@ -1,0 +1,7 @@
+{
+  "split": "dev",
+  "questions": 13,
+  "passages_shown": 7,
+  "passage_recall": 1.0,
+  "mrr": 0.447
+}

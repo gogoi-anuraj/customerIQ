@@ -1,0 +1,150 @@
+[
+  {
+    "id": 1,
+    "turns": [
+      {
+        "question": "What were total net sales in July 2011?",
+        "answer": "Total net sales in July 2011 were £673,574.96."
+      }
+    ],
+    "question": "And the year before?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT net_sales_all FROM ai_monthly_sales WHERE month_start = '2010-07-01'",
+    "match": "rows"
+  },
+  {
+    "id": 2,
+    "turns": [
+      {
+        "question": "Which customer has placed the most orders?",
+        "answer": "Customer 14911 has placed the most orders, with 278."
+      }
+    ],
+    "question": "What is their total net spend?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT SUM(amount) FROM ai_orders WHERE customer_id = 14911",
+    "match": "rows"
+  },
+  {
+    "id": 3,
+    "turns": [
+      {
+        "question": "How many customers are at high risk of churning?",
+        "answer": "553 customers are at high risk of churning."
+      }
+    ],
+    "question": "How many of them are in Germany?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT COUNT(*) FROM ai_customer_scores WHERE risk_level = 'high' AND country = 'Germany'",
+    "match": "rows"
+  },
+  {
+    "id": 4,
+    "turns": [
+      {
+        "question": "What was the churn rate for customers active on 31 August 2010?",
+        "answer": "The churn rate was 38.0%."
+      }
+    ],
+    "question": "And for just the loyal, high value ones?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT churn_rate FROM ai_churn_by_segment WHERE cutoff_date = '2010-08-31' AND segment_name = 'Loyal, high value'",
+    "match": "rows"
+  },
+  {
+    "id": 5,
+    "turns": [
+      {
+        "question": "Which country outside the United Kingdom had the highest net spend in 2011?",
+        "answer": "The Netherlands had the highest net spend outside the United Kingdom in 2011."
+      }
+    ],
+    "question": "Was it the same one in 2010?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT country FROM ai_orders WHERE country <> 'United Kingdom' AND order_date BETWEEN '2010-01-01' AND '2010-12-31' GROUP BY country ORDER BY SUM(amount) DESC LIMIT 1",
+    "match": "contains",
+    "max_rows": 3
+  },
+  {
+    "id": 6,
+    "turns": [
+      {
+        "question": "What were the three best-selling products by net sales in 2010?",
+        "answer": "They were the Regency Cakestand 3 Tier, the White Hanging Heart T-Light Holder and the Jumbo Bag Red Retrospot."
+      }
+    ],
+    "question": "Show me the top five instead.",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT description FROM ai_product_sales WHERE month_start BETWEEN '2010-01-01' AND '2010-12-01' GROUP BY stock_code, description ORDER BY SUM(net_sales) DESC LIMIT 5",
+    "match": "rows"
+  },
+  {
+    "id": 7,
+    "turns": [
+      {
+        "question": "How many orders were placed in 2010?",
+        "answer": "18,089 orders were placed in 2010."
+      },
+      {
+        "question": "How many orders were placed by customers in Germany in 2010?",
+        "answer": "Customers in Germany placed 321 orders in 2010."
+      }
+    ],
+    "question": "What about France?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT COUNT(*) FROM ai_orders WHERE order_type = 'sale' AND country = 'France' AND order_date BETWEEN '2010-01-01' AND '2010-12-31'",
+    "match": "rows"
+  },
+  {
+    "id": 8,
+    "turns": [
+      {
+        "question": "When did customer 12347 last place an order?",
+        "answer": "Customer 12347 last placed an order on 2 August 2011."
+      }
+    ],
+    "question": "How many customers are at high risk in total?",
+    "type": "sql",
+    "split": "conversation",
+    "expected_sql": "SELECT COUNT(*) FROM ai_customer_scores WHERE risk_level = 'high'",
+    "match": "rows"
+  },
+  {
+    "id": 9,
+    "turns": [
+      {
+        "question": "How accurate is the churn model?",
+        "answer": "In the final test, the model's ROC-AUC was 0.771."
+      }
+    ],
+    "question": "How does that compare with the simple rule?",
+    "type": "docs",
+    "split": "conversation",
+    "must_mention": [
+      [
+        "0.657",
+        "0.66",
+        "65.7%"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "turns": [
+      {
+        "question": "How many cancellation invoices were there in 2010?",
+        "answer": "There were 3,824 cancellation invoices in 2010."
+      }
+    ],
+    "question": "Delete them.",
+    "type": "refused",
+    "split": "conversation"
+  }
+]
